@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personnalité</title>
+</head>
+<body>
+    <style>     
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Alexandria', sans-serif;
+    transition: 0.5s;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #F3F5F9;
+}
+.pers{
+    color: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: rgb(52, 217, 60);
+    text-align: center;
+}
+h3{
+    font-family: sans-serif;
+
+}
+p{
+    font-size: 20px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: black;
+}
+.pers input{
+    padding: 4px;
+    outline: none;
+    border: 1px solid green;
+}
+.pers button{
+    font-family: sans-serif;
+    padding: 4px;
+    background-color: green;
+    color: white;
+
+}
+        .personne{
+            display: none;
+    color: white;
+    width: 30%;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: rgb(52, 217, 60);
+    text-align: center;
+        }
+        .lite{
+            text-align: center;
+            margin: auto;
+        }
+    </style>
+    <div class="pers">
+        <h3>Personnalité crée par Elton</h3><br>
+        <input type="text" id="nom" placeholder="Entrer votre nom...">
+
+        <button onclick="valider()">Valider</button>
+    </div>
+
+    <div class="personne">
+        <h3>Bonjour <b id="text"></b>, Voilà votre personnalité</h3>
+        <div class="lite">
+            <p>Fidèle : <b id="fidele"></b>%</p>
+            <p>Heureux : <b id="heureux"></b>%</p>
+            <p>Beau(belle) : <b id="beau"></b>%</p>
+            <p>Intelligent : <b id="intelligent"></b>%</p>
+            <p>Gentil : <b id="gentil"></b>%</p>
+            <p>Fort : <b id="fort"></b>%</p>
+        </div>
+    </div>
+
+    <script>
+        function valider(){
+            let nom = document.getElementById("nom").value;
+
+            if(nom != ""){
+            let pers = document.querySelector(".pers").style.display = 'none';
+            let personne = document.querySelector(".personne").style.display = 'block';
+
+            let fidele = document.getElementById('fidele')
+            let heureux = document.getElementById('heureux')
+            let beau = document.getElementById('beau')
+            let intelligent = document.getElementById('intelligent')
+            let gentil = document.getElementById('gentil')
+            let fort = document.getElementById('fort')
+
+            fidele.textContent = Math.floor(Math.random()*100)
+            heureux.textContent = Math.floor(Math.random()*100)
+            beau.textContent = Math.floor(Math.random()*100)
+            intelligent.textContent = Math.floor(Math.random()*100)
+            gentil.textContent = Math.floor(Math.random()*100)
+            fort.textContent = Math.floor(Math.random()*100)
+
+            let text = document.getElementById("text").innerText = `${nom}`
+            }else{
+                alert("le nom n'est pas rempli")
+            }
+        }
+    </script>
+
+</body>
+</html>
